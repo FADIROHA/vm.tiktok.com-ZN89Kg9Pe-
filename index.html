@@ -10,35 +10,49 @@
 
 <style>
 
-/* GENERAL DESIGN */
-
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    background: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
     color: #171717;
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
 /* MAIN CONTAINER */
 
 .container {
     width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 110px 40px;
+    max-width: 380px;
 }
 
 /* TITLE */
 
 .page-title {
-    font-size: 48px;
+    font-size: 38px;
     font-weight: 700;
-    color: #171717;
-    margin: 0 0 45px 0;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+/* LOGIN BOX */
+
+.login-box {
+    width: 100%;
+    padding: 28px;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.04);
 }
 
 /* INPUT FIELDS */
@@ -46,61 +60,54 @@ body {
 input {
     width: 100%;
     border: none;
-    border-bottom: 2px solid #dedede;
+    border-bottom: 1.5px solid #dedede;
     outline: none;
-    padding: 20px 0;
-    font-size: 30px;
+
+    padding: 14px 0;
+    font-size: 17px;
     color: #222;
-    margin-bottom: 38px;
+
+    margin-bottom: 25px;
     background: transparent;
 }
 
 input::placeholder {
     color: #b1b1b5;
-    opacity: 1;
 }
 
 input:focus {
     border-bottom-color: #777;
 }
 
-/* FORGOT PASSWORD */
-
-.forgot {
-    display: inline-block;
-    margin-top: 15px;
-    margin-bottom: 55px;
-    font-size: 30px;
-    font-weight: bold;
-    color: #171717;
-    text-decoration: none;
-}
-
 /* LOGIN BUTTON */
 
 button {
     width: 100%;
-    padding: 32px;
+    padding: 16px;
+
     border: none;
-    border-radius: 12px;
-    background: #f0f0f2;
-    color: #a5a5aa;
-    font-size: 30px;
+    border-radius: 8px;
+
+    background: #eeeeef;
+    color: #999999;
+
+    font-size: 17px;
     font-weight: bold;
+
     cursor: pointer;
     transition: 0.2s;
 }
 
 button:hover {
-    background: #e8e8eb;
+    background: #dedee2;
 }
 
-/* ERROR MESSAGE */
+/* MESSAGE */
 
 .message {
-    margin-top: 25px;
-    font-size: 17px;
+    margin-top: 15px;
     text-align: center;
+    font-size: 13px;
     color: #d33;
 }
 
@@ -108,33 +115,16 @@ button:hover {
 
 #success {
     display: none;
+    text-align: center;
 }
 
-/* MOBILE DESIGN */
+#success h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
 
-@media (max-width: 600px) {
-
-    .container {
-        padding: 100px 8%;
-    }
-
-    .page-title {
-        font-size: 42px;
-    }
-
-    input {
-        font-size: 23px;
-    }
-
-    .forgot {
-        font-size: 23px;
-    }
-
-    button {
-        font-size: 25px;
-        padding: 25px;
-    }
-
+#success p {
+    color: #777;
 }
 
 </style>
@@ -148,33 +138,33 @@ button:hover {
 
     <h1 class="page-title">Hello!</h1>
 
-    <form id="loginForm">
+    <div class="login-box">
 
-        <input
-            type="text"
-            id="username"
-            placeholder="Email or Username"
-            required
-        >
+        <form id="loginForm">
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Password"
-            required
-        >
+            <input
+                type="text"
+                id="username"
+                placeholder="Email or Username"
+                required
+            >
 
-        <a href="#" class="forgot" id="forgot">
-            Forgot password?
-        </a>
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required
+            >
 
-        <button type="submit">
-            Log In
-        </button>
+            <button type="submit">
+                Log In
+            </button>
 
-        <p class="message" id="message"></p>
+            <p class="message" id="message"></p>
 
-    </form>
+        </form>
+
+    </div>
 
 </div>
 
@@ -182,23 +172,18 @@ button:hover {
 
 <div class="container" id="success">
 
-    <h1 class="page-title">Welcome!</h1>
+    <h1>Welcome!</h1>
 
     <p>You have successfully logged in.</p>
 
 </div>
 
-
-<!-- JAVASCRIPT -->
+<!-- LOGIN SCRIPT -->
 
 <script>
 
-// DEMO LOGIN DETAILS
-
 const DEMO_USERNAME = "admin";
 const DEMO_PASSWORD = "1234";
-
-// LOGIN FUNCTION
 
 document.getElementById("loginForm")
 .addEventListener("submit", function(event) {
@@ -229,17 +214,6 @@ document.getElementById("loginForm")
             "Incorrect username or password.";
 
     }
-
-});
-
-// FORGOT PASSWORD
-
-document.getElementById("forgot")
-.addEventListener("click", function(event) {
-
-    event.preventDefault();
-
-    alert("Password recovery is not available in this demo.");
 
 });
 

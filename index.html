@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login</title>
+
+<style>
+
+/* GENERAL DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #171717;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 110px 40px;
+}
+
+/* TITLE */
+
+.page-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #171717;
+    margin: 0 0 45px 0;
+}
+
+/* INPUT FIELDS */
+
+input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #dedede;
+    outline: none;
+    padding: 20px 0;
+    font-size: 30px;
+    color: #222;
+    margin-bottom: 38px;
+    background: transparent;
+}
+
+input::placeholder {
+    color: #b1b1b5;
+    opacity: 1;
+}
+
+input:focus {
+    border-bottom-color: #777;
+}
+
+/* FORGOT PASSWORD */
+
+.forgot {
+    display: inline-block;
+    margin-top: 15px;
+    margin-bottom: 55px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #171717;
+    text-decoration: none;
+}
+
+/* LOGIN BUTTON */
+
+button {
+    width: 100%;
+    padding: 32px;
+    border: none;
+    border-radius: 12px;
+    background: #f0f0f2;
+    color: #a5a5aa;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #e8e8eb;
+}
+
+/* ERROR MESSAGE */
+
+.message {
+    margin-top: 25px;
+    font-size: 17px;
+    text-align: center;
+    color: #d33;
+}
+
+/* SUCCESS PAGE */
+
+#success {
+    display: none;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 100px 8%;
+    }
+
+    .page-title {
+        font-size: 42px;
+    }
+
+    input {
+        font-size: 23px;
+    }
+
+    .forgot {
+        font-size: 23px;
+    }
+
+    button {
+        font-size: 25px;
+        padding: 25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div class="container" id="login">
+
+    <h1 class="page-title">Hello!</h1>
+
+    <form id="loginForm">
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Email or Username"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            required
+        >
+
+        <a href="#" class="forgot" id="forgot">
+            Forgot password?
+        </a>
+
+        <button type="submit">
+            Log In
+        </button>
+
+        <p class="message" id="message"></p>
+
+    </form>
+
+</div>
+
+<!-- SUCCESS PAGE -->
+
+<div class="container" id="success">
+
+    <h1 class="page-title">Welcome!</h1>
+
+    <p>You have successfully logged in.</p>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// DEMO LOGIN DETAILS
+
+const DEMO_USERNAME = "admin";
+const DEMO_PASSWORD = "1234";
+
+// LOGIN FUNCTION
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const message =
+        document.getElementById("message");
+
+    if (
+        username === DEMO_USERNAME &&
+        password === DEMO_PASSWORD
+    ) {
+
+        document.getElementById("login").style.display = "none";
+
+        document.getElementById("success").style.display = "block";
+
+    } else {
+
+        message.textContent =
+            "Incorrect username or password.";
+
+    }
+
+});
+
+// FORGOT PASSWORD
+
+document.getElementById("forgot")
+.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    alert("Password recovery is not available in this demo.");
+
+});
+
+</script>
+
+</body>
+</html>
